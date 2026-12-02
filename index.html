@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>erin's bday 🍮</title>
+  <meta name="description" content="Convite da festinha: data, local, presença e lista de presentes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sparkle s1" aria-hidden="true">✦</div>
+  <div class="sparkle s2" aria-hidden="true">✦</div>
+  <div class="sparkle s3" aria-hidden="true">✦</div>
+
+  <main class="wrap">
+    <div id="demoBanner" class="demo" hidden>
+      🧪 Modo demonstração — as respostas ficam só neste navegador. Configure o Supabase em <code>js/config.js</code>.
+    </div>
+
+    <header class="hero">
+      <h1 class="logo" aria-label="Festinha de aniversário">
+        <span id="logoTop" class="l1">BDAY</span>
+        <span class="l2">erin's BDAY</span>
+      </h1>
+
+      <div class="me">
+        <div class="me-pic">
+          <img src="img/eu.png" alt="Pompompurin vampirinho" width="480" height="480">
+          <span class="me-dot" title="online"></span>
+        </div>
+        <div class="me-bubble">
+          <b id="meName">aniversariante</b>
+          <span id="meStatus"></span>
+        </div>
+      </div>
+
+      <p id="tagline" class="tagline"></p>
+      <nav class="icons" aria-label="Seções">
+        <a href="#agenda"><span>📅</span>Agenda</a>
+        <a href="#presenca"><span>✅</span>Presença</a>
+        <a href="#presentes"><span>🎁</span>Presentes</a>
+        <a href="#quemvai"><span>👥</span>Quem vai</a>
+      </nav>
+    </header>
+
+    <!-- CONTAGEM REGRESSIVA -->
+    <section class="device" aria-label="Contagem regressiva">
+      <div class="lcd">
+        <div id="cdLabel" class="lcd-label">FALTAM</div>
+        <div id="cdDigits" class="lcd-digits">
+          <div><b id="cdD">00</b><small>DIAS</small></div>
+          <div><b id="cdH">00</b><small>HRS</small></div>
+          <div><b id="cdM">00</b><small>MIN</small></div>
+          <div><b id="cdS">00</b><small>SEG</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section class="win" id="agenda">
+      <div class="titlebar"><span class="ico">📄</span><span>info_da_festa.txt</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="body">
+        <dl id="infoBox" class="lcdbox"></dl>
+        <div class="btnrow">
+          <a id="btnGcal" class="btn primary" target="_blank" rel="noopener noreferrer">📅 Google Agenda</a>
+          <a id="btnIcs" class="btn" download="festinha.ics">🍎 Calendário (iPhone / Outlook)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESENÇA -->
+    <section class="win" id="presenca">
+      <div class="titlebar"><span class="ico">✅</span><span>Confirmar presença</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      
+      <!--
+      <div class="menubar"><u>A</u>rquivo &nbsp; <u>E</u>ditar &nbsp; A<u>ç</u>ões &nbsp; <u>F</u>erramentas</div>
+      -->
+      <div class="body">
+        <form id="rsvpForm" autocomplete="off">
+          <label for="rsvpName" class="lbl">Seu nome</label>
+          <input id="rsvpName" type="text" maxlength="40" placeholder="Como te chamam?" required>
+          <div class="choice" role="group" aria-label="Você vai?">
+            <button type="button" id="btnYes" class="meme-btn" aria-pressed="false" aria-label="Eu vou">
+              <img src="img/eu-vou.png" alt="Eu vou">
+            </button>
+            <button type="button" id="btnNo" class="meme-btn" aria-pressed="false" aria-label="Não vou mais">
+              <img src="img/nao-vou.png" alt="Não vou mais">
+            </button>
+          </div>
+          <button type="submit" id="btnSend" class="btn primary" disabled>Enviar resposta</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRESENTES -->
+    <section class="win" id="presentes">
+      <div class="titlebar"><span class="ico">🎁</span><span>Lista de presentes</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="body">
+      <p class="hint">Escolheu um? Clica em <b>“Vou dar esse!”</b> pra ele ficar apagadinho pros outros. Ninguém vê quem escolheu o quê. 🤫</p>        <ul id="dicas" class="dicas"></ul>
+        <div id="chips" class="chips" role="tablist" aria-label="Categorias"></div>
+        <div id="giftGrid" class="grid" aria-live="polite"></div>
+        <p id="giftEmpty" class="empty" hidden>Nada por aqui — todos os presentes dessa categoria já foram escolhidos! 🎉</p>
+      </div>
+    </section>
+
+    <!-- QUEM VAI -->
+    <section class="win" id="quemvai">
+      <div class="titlebar"><span class="ico">👥</span><span>Contatos — quem vai</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="body">
+        <details open class="grp">
+          <summary>gays lindos — vão à festa (<span id="cntYes">0</span>)</summary>
+          <ul id="listYes" class="people"></ul>
+        </details>
+        <details class="grp">
+          <summary>gays furões — não vão (<span id="cntNo">0</span>)</summary>
+          <ul id="listNo" class="people off"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- FESTA INSALUBRE -->
+    <section class="win neon" id="festa-insalubre">
+      <div class="titlebar"><span class="ico">🍹</span><span>festa_insalubre.exe</span><span class="ctl"><i></i><i></i><i></i></span></div>
+      <div class="body neon-body">
+        <img class="neon-pic" src="img/clubbing.png" alt="Pompompurin de DJ numa balada com luzes neon" width="480" height="480">
+        <div class="neon-text">
+          <h2>festa insalubre</h2>
+          <p>sexta ou sábado da mesma semana, a ser decidida</p>
+          <p>[provavelmente no farol, flow ou augusta]</p>
+          <p class="cyan">fique ligado if you like to go clubbing 🍹</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">feito com ♥, café, rita e pudim · <span id="footDate"></span>
+          <small class="credit">Pompompurin © SANRIO CO., LTD.</small>
+    </footer>
+  </main>
+
+  <div class="scene" aria-hidden="true">
+    <img src="img/purinzinhos.png" alt="" width="723" height="264">
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/gifts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
