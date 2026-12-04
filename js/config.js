@@ -7,13 +7,13 @@ window.PARTY = {
   tagline: "vamos comer pompompudim together... 🕯🍮",
   status: "🦇 birthday boy",   // frasezinha ao lado da foto de perfil
 
-  dataISO: "2026-12-14",        // AAAA-MM-DD
-  horaInicio: "15:00",               // (vazio = "A DEFINIR")
+  dataISO: "2026-12-17",        // AAAA-MM-DD
+  horaInicio: "17:00",               // (vazio = "A DEFINIR")
   horaFim: "",                  
   fusoOffset: "-04:00",         // Manaus
 
   endereco: "R. Pedro Álvares Cabral, 5 (Esquina com a Praça), Dom Pedro, Manaus - AM, 69040-070",        // ex.: "Rua X, 123 - Bairro, Manaus - AM"
-  referencia: "Salgados Veganos",               
+  referencia: "Salgados Veganos Manaus",               
   comida: "bolo, salgadinhos e veg stuff!",
 
   // recadinho que aparece no topo da lista de presentes
